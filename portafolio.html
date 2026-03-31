@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portafolio de Adriano Lenaz Zenteno — ADRIP Disruptive Media">
+<title>ADRIANO LENAZ — PORTAFOLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0e0c;
+  --paper: #141412;
+  --surface: #1c1c19;
+  --border: #2e2e28;
+  --border-bright: #4a4a42;
+  --ink: #e8e6de;
+  --ink-mid: #9a9890;
+  --ink-dim: #52524c;
+  --accent: #48bed3;
+  --accent2: #f06040;
+  --tag-bg: #1e1e1a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  min-height: 100vh;
+  cursor: crosshair;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* TOPBAR */
+.topbar {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 100;
+}
+.topbar a { color: var(--ink-dim); text-decoration: none; transition: color 0.15s; }
+.topbar a:hover { color: var(--accent); }
+
+/* HEADER */
+.doc-header {
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 48px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.doc-header::before {
+  content: 'PORT';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-size: 120px;
+  font-weight: 700;
+  color: var(--border);
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  line-height: 1;
+}
+.doc-label {
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.doc-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.doc-number { color: var(--accent); font-size: 10px; letter-spacing: 0.2em; }
+.hero-name {
+  font-size: clamp(32px, 6vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  margin-bottom: 6px;
+}
+.hero-name span { color: var(--accent); }
+.hero-title {
+  font-size: 13px;
+  color: var(--ink-mid);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+/* CATEGORY TABS */
+.cat-tabs {
+  display: flex;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-bottom: none;
+  flex-wrap: wrap;
+  overflow-x: auto;
+}
+.cat-tab {
+  flex: 1;
+  padding: 14px 12px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-top: none;
+  border-left: none;
+  background: transparent;
+  font-family: 'IBM Plex Mono', monospace;
+  transition: all 0.15s;
+  white-space: nowrap;
+  min-width: 100px;
+}
+.cat-tab:last-child { border-right: none; }
+.cat-tab:hover { background: var(--surface); color: var(--ink); }
+.cat-tab.active { background: var(--surface); color: var(--accent); border-bottom-color: var(--surface); }
+
+/* CATEGORY SECTIONS */
+.cat-section { display: none; border: 1px solid var(--border); border-top: none; animation: fadeIn 0.3s ease; }
+.cat-section.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+
+.sec-header {
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sec-title { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-dim); }
+.sec-count { font-size: 10px; color: var(--accent); letter-spacing: 0.1em; }
+
+/* PROJECT LIST */
+.project-entry {
+  border-bottom: 1px solid var(--border);
+  padding: 36px 40px;
+  transition: background 0.15s;
+}
+.project-entry:hover { background: var(--surface); }
+.project-entry:last-child { border-bottom: none; }
+
+.proj-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  gap: 20px;
+}
+.proj-num { font-size: 28px; font-weight: 700; color: var(--border-bright); line-height: 1; flex-shrink: 0; }
+.proj-meta { flex: 1; }
+.proj-cat { font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.proj-name { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
+.proj-year { font-size: 10px; color: var(--ink-dim); letter-spacing: 0.1em; white-space: nowrap; }
+.proj-desc { font-size: 11px; color: var(--ink-mid); line-height: 1.8; font-family: 'IBM Plex Sans', sans-serif; font-weight: 300; margin-bottom: 20px; }
+
+/* IMAGE GALLERY */
+.proj-gallery {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.proj-gallery.cols-1 { grid-template-columns: 1fr; }
+.proj-gallery.cols-2 { grid-template-columns: 1fr 1fr; }
+.proj-gallery.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.proj-gallery.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+/* Para galerías mixtas: imagen grande + grilla */
+.proj-gallery.featured { grid-template-columns: 1fr 1fr; }
+.proj-gallery.featured .gallery-img:first-child {
+  grid-column: 1 / -1;
+}
+
+.gallery-img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: opacity 0.2s;
+}
+.gallery-img:hover { opacity: 0.85; }
+
+/* PLACEHOLDER cuando no hay imagen aún */
+.gallery-placeholder {
+  width: 100%;
+  aspect-ratio: 16/10;
+  border: 1px dashed var(--border-bright);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink-dim);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.gallery-placeholder::before { content: '+'; font-size: 24px; color: var(--border-bright); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; padding: 3px 9px; background: var(--tag-bg); border: 1px solid var(--border); color: var(--ink-dim); }
+
+/* FOOTER */
+.doc-footer {
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-sig { font-size: 10px; color: var(--ink-dim); letter-spacing: 0.1em; }
+.footer-cc { font-size: 9px; color: var(--ink-dim); letter-spacing: 0.08em; }
+
+/* RESPONSIVE */
+@media (max-width: 620px) {
+  .doc-header { padding: 32px 24px 28px; }
+  .project-entry { padding: 28px 24px; }
+  .proj-gallery.cols-3, .proj-gallery.cols-4 { grid-template-columns: 1fr 1fr; }
+  .proj-gallery.cols-2 { grid-template-columns: 1fr 1fr; }
+  .proj-gallery.featured { grid-template-columns: 1fr; }
+  .proj-gallery.featured .gallery-img:first-child { grid-column: 1; }
+  .cat-tab { font-size: 7px; padding: 10px 6px; }
+  .sec-header, .doc-footer { padding: 16px 24px; }
+  .proj-header { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a href="index.html">← VOLVER / DOC-001</a>
+    <span>DOC-PORT · ADRIP</span>
+  </div>
+
+  <div class="doc-header">
+    <div class="doc-label">
+      Portafolio · Trabajo visual
+      <span class="doc-number">REF: ALZ-PORT-001</span>
+    </div>
+    <div class="hero-name">PORTAFOLIO<br><span>ADRIP</span></div>
+    <div class="hero-title">Selección de proyectos · Adriano Lenaz Zenteno</div>
+  </div>
+
+  <!-- TABS POR CATEGORÍA -->
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="switchCat('branding')">01 · Branding</button>
+    <button class="cat-tab" onclick="switchCat('editorial')">02 · Editorial</button>
+    <button class="cat-tab" onclick="switchCat('instalacion')">03 · Instalación</button>
+    <button class="cat-tab" onclick="switchCat('posters')">04 · Posters</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- 01 · BRANDING -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="cat-section active" id="cat-branding">
+    <div class="sec-header">
+      <span class="sec-title">Identidad · Branding</span>
+      <span class="sec-count">1 proyecto</span>
+    </div>
+
+    <div class="project-entry">
+      <div class="proj-header">
+        <div class="proj-num">01</div>
+        <div class="proj-meta">
+          <div class="proj-cat">Identidad · Branding · Ceremonial</div>
+          <div class="proj-name">Marca 41 Aniversario — Periódico Opinión</div>
+        </div>
+        <div class="proj-year">2024</div>
+      </div>
+      <div class="proj-desc">
+        Diseño de marca ceremonial para el 41 aniversario del Periódico Opinión. Proyecto conmemorativo implementado en medios digitales e impresos. La marca fue utilizada hasta el cese de impresión del periódico el 22/03/2026.
+      </div>
+
+      <!-- 
+        💡 CÓMO AGREGAR TUS IMÁGENES DE CLOUDINARY:
+        1. Copia el link de tu imagen desde Cloudinary (Media Library → clic en imagen → Copy URL)
+        2. Reemplaza el src="" con tu link
+        3. Cambia el alt="" con una descripción breve
+        4. Puedes agregar más <img> o quitar los que no necesites
+        5. Cambia "cols-3" por "cols-1", "cols-2" o "cols-4" según cuántas imágenes tengas
+      -->
+      <div class="proj-gallery cols-3">
+        <!-- Reemplaza src con tu URL de Cloudinary -->
+        <img class="gallery-img" src="" alt="Marca 41 Aniversario Opinión - versión principal" loading="lazy">
+        <img class="gallery-img" src="" alt="Marca 41 Aniversario Opinión - aplicación digital" loading="lazy">
+        <img class="gallery-img" src="" alt="Marca 41 Aniversario Opinión - aplicación impresa" loading="lazy">
+      </div>
+
+      <div class="tags">
+        <span class="tag">Identidad</span>
+        <span class="tag">Branding</span>
+        <span class="tag">Ceremonial</span>
+        <span class="tag">Opinión</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- 02 · EDITORIAL -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="cat-section" id="cat-editorial">
+    <div class="sec-header">
+      <span class="sec-title">Editorial · Publicación</span>
+      <span class="sec-count">1 proyecto</span>
+    </div>
+
+    <div class="project-entry">
+      <div class="proj-header">
+        <div class="proj-num">01</div>
+        <div class="proj-meta">
+          <div class="proj-cat">Editorial · Calendario · Institucional</div>
+          <div class="proj-name">Calendario Empleados Opinión 2026</div>
+        </div>
+        <div class="proj-year">2025</div>
+      </div>
+      <div class="proj-desc">
+        Diseño de calendario institucional para empleados del Periódico Opinión, gestión 2026. Proyecto minimalista, orientado a la funcionalidad por medio del fomento a la escritura de anotaciones.
+      </div>
+
+      <!-- 💡 Para una imagen destacada + grilla, usa class="proj-gallery featured" -->
+      <div class="proj-gallery featured">
+        <!-- Primera imagen: se muestra grande (ocupa todo el ancho) -->
+        <img class="gallery-img" src="" alt="Calendario Opinión 2026 - portada" loading="lazy">
+        <!-- Las siguientes van en columnas -->
+        <img class="gallery-img" src="" alt="Calendario Opinión 2026 - interior enero" loading="lazy">
+        <img class="gallery-img" src="" alt="Calendario Opinión 2026 - detalle tipografía" loading="lazy">
+      </div>
+
+      <div class="tags">
+        <span class="tag">Editorial</span>
+        <span class="tag">Calendario</span>
+        <span class="tag">Opinión</span>
+        <span class="tag">Funcionalidad</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- 03 · INSTALACIÓN -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="cat-section" id="cat-instalacion">
+    <div class="sec-header">
+      <span class="sec-title">Instalación · Arte</span>
+      <span class="sec-count">1 proyecto</span>
+    </div>
+
+    <div class="project-entry">
+      <div class="proj-header">
+        <div class="proj-num">01</div>
+        <div class="proj-meta">
+          <div class="proj-cat">Instalación · Arte · Colaboración</div>
+          <div class="proj-name">"Imposible" (ft. 300)</div>
+        </div>
+        <div class="proj-year">2025</div>
+      </div>
+      <div class="proj-desc">
+        Instalación colaborativa que explora los momentos históricos que formaron el diseño gráfico actual. Incluye fotografías, montajes de productos y momentos históricos, transiciones hacia el diseño contemporáneo. A través de 300 y Adrip muestra la otra cara imposible del diseño gráfico cochabambino. Culmina en una protesta visual titulada: "CANSADO", crítica social a la realidad boliviana.
+      </div>
+
+      <!-- 💡 Para muchas imágenes usa cols-4, o agrupa en varios bloques -->
+      <div class="proj-gallery cols-2" style="margin-bottom:10px">
+        <img class="gallery-img" src="" alt="Imposible - vista general de la instalación" loading="lazy">
+        <img class="gallery-img" src="" alt="Imposible - detalle fotomontaje" loading="lazy">
+      </div>
+      <div class="proj-gallery cols-3">
+        <img class="gallery-img" src="" alt="Imposible - sección histórica" loading="lazy">
+        <img class="gallery-img" src="" alt="Imposible - CANSADO intervención" loading="lazy">
+        <img class="gallery-img" src="" alt="Imposible - vista durante evento" loading="lazy">
+      </div>
+
+      <div class="tags" style="margin-top:20px">
+        <span class="tag">Instalación</span>
+        <span class="tag">Historia</span>
+        <span class="tag">Crítica</span>
+        <span class="tag">Colaboración</span>
+        <span class="tag">CANSADO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- 04 · POSTERS -->
+  <!-- ═══════════════════════════════════════ -->
+  <div class="cat-section" id="cat-posters">
+    <div class="sec-header">
+      <span class="sec-title">Posters · Diseño</span>
+      <span class="sec-count">1 serie</span>
+    </div>
+
+    <div class="project-entry">
+      <div class="proj-header">
+        <div class="proj-num">01</div>
+        <div class="proj-meta">
+          <div class="proj-cat">Poster · Diseño · Experimental</div>
+          <div class="proj-name">Serie de Posters</div>
+        </div>
+        <div class="proj-year">2022 → Presente</div>
+      </div>
+      <div class="proj-desc">
+        Serie de posters originales desarrollados para proyectos internos y colaboraciones, explorando temáticas sociales, culturales y experimentales bajo la marca ADRIP.
+      </div>
+
+      <!-- 💡 Para una serie larga de posters, cols-4 funciona bien en desktop -->
+      <div class="proj-gallery cols-4">
+        <img class="gallery-img" src="" alt="Poster ADRIP 01" loading="lazy">
+        <img class="gallery-img" src="" alt="Poster ADRIP 02" loading="lazy">
+        <img class="gallery-img" src="" alt="Poster ADRIP 03" loading="lazy">
+        <img class="gallery-img" src="" alt="Poster ADRIP 04" loading="lazy">
+        <img class="gallery-img" src="" alt="Poster ADRIP 05" loading="lazy">
+        <img class="gallery-img" src="" alt="Poster ADRIP 06" loading="lazy">
+        <img class="gallery-img" src="" alt="Poster ADRIP 07" loading="lazy">
+        <img class="gallery-img" src="" alt="Poster ADRIP 08" loading="lazy">
+      </div>
+
+      <div class="tags" style="margin-top:20px">
+        <span class="tag">Poster</span>
+        <span class="tag">Diseño</span>
+        <span class="tag">Experimental</span>
+        <span class="tag">ADRIP</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <div class="footer-sig">© 2024 ADRIANO LENAZ ZENTENO · ADRIP DISRUPTIVE MEDIA</div>
+    <div class="footer-cc">DOC-PORT · COCHABAMBA, BOLIVIA</div>
+  </div>
+
+</div>
+<script>
+function switchCat(id) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('cat-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Ocultar imágenes con src vacío y mostrar placeholder
+document.querySelectorAll('.gallery-img').forEach(img => {
+  if (!img.src || img.src === window.location.href) {
+    const placeholder = document.createElement('div');
+    placeholder.className = 'gallery-placeholder';
+    placeholder.setAttribute('title', 'Agregar imagen de Cloudinary');
+    img.parentNode.replaceChild(placeholder, img);
+  }
+});
+</script>
+</body>
+</html>
